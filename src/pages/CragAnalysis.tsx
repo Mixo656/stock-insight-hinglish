@@ -37,9 +37,11 @@ const CragAnalysis = () => {
 
     setIsLoading(true);
     try {
+      console.log("[CRAG] Invoking yahoo-finance with query:", searchQuery);
       const { data, error } = await supabase.functions.invoke("yahoo-finance", {
         body: { query: searchQuery },
       });
+      console.log("[CRAG] yahoo-finance response:", { error, data });
 
       if (error) throw error;
 
@@ -57,10 +59,10 @@ const CragAnalysis = () => {
         });
       }
     } catch (error) {
-      console.error("Search error:", error);
+      console.error("[CRAG] Search error:", error);
       toast({
         title: "Search Failed",
-        description: "Failed to search stocks. Please try again.",
+        description: error instanceof Error ? error.message : "Failed to search stocks. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -108,7 +110,7 @@ const CragAnalysis = () => {
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   className="flex-1"
                 />
-                <Button onClick={handleSearch} disabled={isLoading}>
+                <Button type="button" onClick={handleSearch} disabled={isLoading}>
                   {isLoading ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
