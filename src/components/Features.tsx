@@ -9,36 +9,42 @@ const features = [
     title: "Visual Snowflake Analysis",
     description: "5-petal visual showing Value, Growth, Quality, Safety, and Income metrics vs Nifty benchmark.",
     color: "text-primary",
+    link: "/snowflake-analysis",
   },
   {
     icon: Brain,
     title: "CRAG Analysis AI",
     description: "3/5/10-year Revenue, EBITDA, PAT, FCF CAGR with risk-adjusted forecasts and peer comparisons.",
     color: "text-accent",
+    link: "/crag-analysis",
   },
   {
     icon: FileText,
     title: "Annual Report AI",
     description: "Auto-fetch BSE/NSE PDFs and get 2-min Hinglish summaries with red flags and sentiment analysis.",
     color: "text-secondary",
+    link: "/annual-report-ai",
   },
   {
     icon: Wallet,
     title: "Portfolio Tracker",
     description: "Sync with Zerodha/Groww via Finvu or CSV. Track performance and dividends automatically.",
     color: "text-info",
+    link: "/portfolio-tracker",
   },
   {
     icon: Filter,
     title: "Advanced Screener",
     description: "100+ filters including ROCE, Piotroski Score, Magic Formula, and custom combinations.",
     color: "text-warning",
+    link: "/advanced-screener",
   },
   {
     icon: Bell,
     title: "Smart Alerts",
     description: "Price targets, earnings dates, bonus/split announcements, and snowflake metric changes.",
     color: "text-destructive",
+    link: "/smart-alerts",
   },
 ];
 
@@ -59,30 +65,20 @@ const Features = () => {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {features.map((feature, index) => {
-            const isCrag = feature.title === "CRAG Analysis AI";
-            const card = (
-              <Card
-                className="p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-border/50"
-              >
+          {features.map((feature, index) => (
+            <Link
+              key={index}
+              to={feature.link}
+              aria-label={`Open ${feature.title}`}
+              className="block focus-visible:outline-none"
+            >
+              <Card className="p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-border/50">
                 <feature.icon className={`w-12 h-12 mb-4 ${feature.color}`} />
                 <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
                 <p className="text-muted-foreground">{feature.description}</p>
               </Card>
-            );
-            return isCrag ? (
-              <Link
-                key={index}
-                to="/crag-analysis"
-                aria-label="Open CRAG Analysis"
-                className="block focus-visible:outline-none"
-              >
-                {card}
-              </Link>
-            ) : (
-              <div key={index}>{card}</div>
-            );
-          })}
+            </Link>
+          ))}
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center mt-24">
