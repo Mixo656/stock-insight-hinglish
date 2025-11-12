@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, TrendingUp, BarChart3 } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-dashboard.jpg";
 
 const Hero = () => {
@@ -32,10 +33,12 @@ const Hero = () => {
                 Start Free Trial
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button variant="outline" size="lg">
-                <BarChart3 className="w-5 h-5" />
-                View Demo
-              </Button>
+              <Link to="/stock-prediction">
+                <Button variant="outline" size="lg">
+                  <BarChart3 className="w-5 h-5" />
+                  AI Stock Predictions
+                </Button>
+              </Link>
             </div>
             
             <div className="flex items-center gap-8 pt-4">

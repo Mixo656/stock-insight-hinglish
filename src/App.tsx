@@ -10,6 +10,7 @@ import AnnualReportAI from "./pages/AnnualReportAI";
 import PortfolioTracker from "./pages/PortfolioTracker";
 import AdvancedScreener from "./pages/AdvancedScreener";
 import SmartAlerts from "./pages/SmartAlerts";
+import StockPrediction from "./pages/StockPrediction";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/portfolio-tracker" element={<PortfolioTracker />} />
           <Route path="/advanced-screener" element={<AdvancedScreener />} />
           <Route path="/smart-alerts" element={<SmartAlerts />} />
+          <Route path="/stock-prediction" element={<StockPrediction />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

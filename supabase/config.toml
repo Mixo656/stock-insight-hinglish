@@ -2,3 +2,6 @@ project_id = "ondbbnawpsflxbjyjewb"
 
 [functions.yahoo-finance]
 verify_jwt = false
+
+[functions.stock-prediction]
+verify_jwt = false
