@@ -11,7 +11,7 @@ serve(async (req) => {
   }
 
   try {
-    const { query } = await req.json();
+    const { query, region } = await req.json();
 
     if (!query) {
       return new Response(
@@ -23,11 +23,19 @@ serve(async (req) => {
       );
     }
 
-    // Using Yahoo Finance API through RapidAPI alternative (free endpoint)
-    // For demo purposes, using query.finance.yahoo.com
-    const searchUrl = `https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(
-      query
-    )}&quotesCount=10&newsCount=0`;
+    // Build Yahoo Finance search URL with optional region
+    const params = new URLSearchParams({
+      q: query,
+      quotesCount: "10",
+      newsCount: "0",
+    });
+    const regionCode = typeof region === "string" && region !== "ALL" ? region : "";
+    if (regionCode) {
+      params.set("region", regionCode);
+      // Use English lang, defaulting to en-US for better coverage
+      params.set("lang", regionCode === "IN" ? "en-IN" : "en-US");
+    }
+    const searchUrl = `https://query2.finance.yahoo.com/v1/finance/search?${params.toString()}`;
 
     const searchResponse = await fetch(searchUrl, {
       headers: {

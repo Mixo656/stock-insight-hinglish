@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-
 interface Stock {
   symbol: string;
   name: string;
@@ -20,6 +20,7 @@ interface Stock {
 
 const CragAnalysis = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [region, setRegion] = useState<string>("ALL");
   const [stocks, setStocks] = useState<Stock[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedStock, setSelectedStock] = useState<Stock | null>(null);
@@ -37,9 +38,9 @@ const CragAnalysis = () => {
 
     setIsLoading(true);
     try {
-      console.log("[CRAG] Invoking yahoo-finance with query:", searchQuery);
+      console.log("[CRAG] Invoking yahoo-finance with query:", searchQuery, "region:", region);
       const { data, error } = await supabase.functions.invoke("yahoo-finance", {
-        body: { query: searchQuery },
+        body: { query: searchQuery, region },
       });
       console.log("[CRAG] yahoo-finance response:", { error, data });
 
@@ -102,9 +103,24 @@ const CragAnalysis = () => {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="flex gap-2">
+              <div className="flex flex-col md:flex-row gap-2">
+                <Select value={region} onValueChange={setRegion}>
+                  <SelectTrigger className="w-full md:w-48">
+                    <SelectValue placeholder="Market" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="ALL">All Markets</SelectItem>
+                    <SelectItem value="US">United States</SelectItem>
+                    <SelectItem value="IN">India</SelectItem>
+                    <SelectItem value="JP">Japan</SelectItem>
+                    <SelectItem value="HK">Hong Kong</SelectItem>
+                    <SelectItem value="GB">United Kingdom</SelectItem>
+                    <SelectItem value="CA">Canada</SelectItem>
+                    <SelectItem value="DE">Germany</SelectItem>
+                  </SelectContent>
+                </Select>
                 <Input
-                  placeholder="Search stocks..."
+                  placeholder="Search stocks... (e.g., AAPL, TCS, 9984.T)"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
