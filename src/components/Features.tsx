@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 import { TrendingUp, Brain, FileText, Wallet, Bell, Filter } from "lucide-react";
 import snowflakeImage from "@/assets/snowflake-visual.png";
 import aiReportImage from "@/assets/ai-report.png";
-
+import { Link } from "react-router-dom";
 const features = [
   {
     icon: TrendingUp,
@@ -59,16 +59,30 @@ const Features = () => {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {features.map((feature, index) => (
-            <Card 
-              key={index}
-              className="p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-border/50"
-            >
-              <feature.icon className={`w-12 h-12 mb-4 ${feature.color}`} />
-              <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-              <p className="text-muted-foreground">{feature.description}</p>
-            </Card>
-          ))}
+          {features.map((feature, index) => {
+            const isCrag = feature.title === "CRAG Analysis AI";
+            const card = (
+              <Card
+                className="p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-border/50"
+              >
+                <feature.icon className={`w-12 h-12 mb-4 ${feature.color}`} />
+                <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
+                <p className="text-muted-foreground">{feature.description}</p>
+              </Card>
+            );
+            return isCrag ? (
+              <Link
+                key={index}
+                to="/crag-analysis"
+                aria-label="Open CRAG Analysis"
+                className="block focus-visible:outline-none"
+              >
+                {card}
+              </Link>
+            ) : (
+              <div key={index}>{card}</div>
+            );
+          })}
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center mt-24">
