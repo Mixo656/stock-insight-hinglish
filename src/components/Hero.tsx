@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, TrendingUp, BarChart3 } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroImage from "@/assets/hero-dashboard.jpg";
 
 const Hero = () => {
   return (
@@ -9,7 +8,7 @@ const Hero = () => {
       <div className="absolute inset-0 bg-grid-pattern opacity-5" />
       
       <div className="container mx-auto px-4 py-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-4xl mx-auto">
           <div className="space-y-8 animate-slide-up">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
               <TrendingUp className="w-4 h-4 text-primary" />
@@ -57,15 +56,6 @@ const Hero = () => {
                 <div className="text-sm text-muted-foreground">Uptime</div>
               </div>
             </div>
-          </div>
-          
-          <div className="relative animate-fade-in">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-accent/20 blur-3xl rounded-full" />
-            <img 
-              src={heroImage}
-              alt="StockInsight Pro Dashboard showing stock analysis"
-              className="relative rounded-2xl shadow-2xl border border-border/50 animate-float"
-            />
           </div>
         </div>
       </div>
