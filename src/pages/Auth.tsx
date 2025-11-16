@@ -21,21 +21,7 @@ const Auth = () => {
   const { toast } = useToast();
 
   useEffect(() => {
-    // Set up auth state listener
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
-        setSession(session);
-        setUser(session?.user ?? null);
-        
-        if (session?.user) {
-          setTimeout(() => {
-            navigate("/");
-          }, 0);
-        }
-      }
-    );
-
-    // Check for existing session
+    // Check for existing session on mount
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
@@ -44,6 +30,14 @@ const Auth = () => {
         navigate("/");
       }
     });
+
+    // Set up auth state listener
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setSession(session);
+        setUser(session?.user ?? null);
+      }
+    );
 
     return () => subscription.unsubscribe();
   }, [navigate]);
@@ -73,7 +67,7 @@ const Auth = () => {
     
     const redirectUrl = `${window.location.origin}/`;
     
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -92,8 +86,13 @@ const Auth = () => {
     } else {
       toast({
         title: "Success!",
-        description: "Account created successfully. You can now sign in.",
+        description: "Account created successfully. Redirecting...",
       });
+      
+      // Auto-confirm is enabled, so user should be logged in immediately
+      if (data.session) {
+        navigate("/");
+      }
     }
   };
 
@@ -111,7 +110,7 @@ const Auth = () => {
 
     setLoading(true);
     
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
@@ -127,8 +126,12 @@ const Auth = () => {
     } else {
       toast({
         title: "Welcome back!",
-        description: "You have successfully signed in.",
+        description: "Redirecting...",
       });
+      
+      if (data.session) {
+        navigate("/");
+      }
     }
   };
 
