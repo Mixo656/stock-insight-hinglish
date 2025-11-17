@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import Navigation from "@/components/Navigation";
+import DashboardHeader from "@/components/DashboardHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, BarChart3, Bell, FileText } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
@@ -46,7 +46,7 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
+      <DashboardHeader />
       
       <main className="container mx-auto px-4 py-8 pt-24">
         <div className="mb-8">
