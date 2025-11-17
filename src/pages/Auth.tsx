@@ -27,7 +27,7 @@ const Auth = () => {
       setUser(session?.user ?? null);
       
       if (session?.user) {
-        navigate("/");
+        navigate("/dashboard");
       }
     });
 
@@ -91,7 +91,7 @@ const Auth = () => {
       
       // Auto-confirm is enabled, so user should be logged in immediately
       if (data.session) {
-        navigate("/");
+        navigate("/dashboard");
       }
     }
   };
@@ -130,7 +130,7 @@ const Auth = () => {
       });
       
       if (data.session) {
-        navigate("/");
+        navigate("/dashboard");
       }
     }
   };

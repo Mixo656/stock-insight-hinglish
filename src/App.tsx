@@ -12,6 +12,7 @@ import AdvancedScreener from "./pages/AdvancedScreener";
 import SmartAlerts from "./pages/SmartAlerts";
 import StockPrediction from "./pages/StockPrediction";
 import Auth from "./pages/Auth";
+import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/smart-alerts" element={<SmartAlerts />} />
           <Route path="/stock-prediction" element={<StockPrediction />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
