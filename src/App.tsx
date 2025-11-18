@@ -13,6 +13,7 @@ import SmartAlerts from "./pages/SmartAlerts";
 import StockPrediction from "./pages/StockPrediction";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
+import StockSearch from "./pages/StockSearch";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/stock-prediction" element={<StockPrediction />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/stock-search" element={<StockSearch />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

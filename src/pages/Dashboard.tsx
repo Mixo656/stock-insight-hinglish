@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import DashboardHeader from "@/components/DashboardHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { TrendingUp, BarChart3, Bell, FileText } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { TrendingUp, BarChart3, Bell, FileText, Search } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 
 const Dashboard = () => {
@@ -54,6 +55,15 @@ const Dashboard = () => {
           <p className="text-muted-foreground">
             Logged in as: {user?.email}
           </p>
+        </div>
+
+        <div className="mb-8">
+          <Link to="/stock-search">
+            <Button size="lg" className="w-full sm:w-auto">
+              <Search className="mr-2 h-5 w-5" />
+              Search Stocks
+            </Button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
