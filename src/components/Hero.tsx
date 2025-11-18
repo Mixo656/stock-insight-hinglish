@@ -28,7 +28,7 @@ const Hero = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/auth">
+              <Link to="/auth?mode=signup">
                 <Button variant="hero" size="lg" className="group">
                   Start Free Trial
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
